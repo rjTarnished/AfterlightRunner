@@ -1,10 +1,11 @@
+import {assetUrl} from './asset-url.js';
 export const SOUND_VOLUMES={coin:.15,boost:.28,jump:.23,slide:.12,land:.30,step_a:.10,step_b:.10,drone_shot:.52,metal_hit:.32,glass:.40,vault:.23,grab:.22,climb:.17,takedown:.48,hit:.40,warning:.24,counter:.19,clear:.09,start:.18,grind_loop:.11,drone_loop:.09};
 export const EVENT_SOUNDS={coinPickup:'coin',boostPickup:'boost',openingShot:'drone_shot',airShot:'drone_shot',droneStomp:'metal_hit',grenadeThrow:'warning',grenadeBlast:'hit',openingImpact:'metal_hit',jump:'jump',slide:'slide',dive:'jump',vault:'vault',grab:'grab',climb:'climb',slowClimb:'climb',stepUp:'grab',wallContact:'grab',wallJump:'jump',wallMiss:'hit',roll:'slide',hit:'hit',lifeLost:'hit',glassBreak:'glass',districtLeap:'jump',sniperAim:'warning',sniperWindow:'warning',sniperDodge:'slide',officerWindup:'warning',officerDown:'takedown',katanaMilestone:'boost',katanaWindup:'counter',katanaSlash:'takedown',judoStart:'counter',judoImpact:'takedown',counterMiss:'warning',clear:'clear'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function createGameAudio({base='CodexAsset/audio/',voiceLimit=12}={}){
  let context=null,master=null,limiter=null,analyser=null,enabled=false,active=false,volume=.7,ready=false,error=null,rawPromise=null,decodePromise=null,step=0;
  const raw=new Map(),buffers=new Map(),voices=new Set(),loops=new Map(),counts={},lastPlayed=[];
- const preload=()=>rawPromise||=(Promise.all(Object.keys(SOUND_VOLUMES).map(async name=>{const r=await fetch(base+name+'.wav');if(!r.ok)throw Error('Audio file '+name+': '+r.status);raw.set(name,await r.arrayBuffer());})).catch(e=>{error=e.message;rawPromise=null;return false;}));
+ const preload=()=>rawPromise||=(Promise.all(Object.keys(SOUND_VOLUMES).map(async name=>{const r=await fetch(assetUrl(base+name+'.wav'));if(!r.ok)throw Error('Audio file '+name+': '+r.status);raw.set(name,await r.arrayBuffer());})).catch(e=>{error=e.message;rawPromise=null;return false;}));
  const ramp=(gain,target,time=.04)=>{if(!context)return;gain.cancelScheduledValues(context.currentTime);gain.setValueAtTime(gain.value,context.currentTime);gain.linearRampToValueAtTime(target,context.currentTime+time);};
  function stopLoops(){for(const v of loops.values()){try{v.source.stop();}catch{}v.source.disconnect();v.gain.disconnect();}loops.clear();}
  function stop(){for(const v of voices){try{v.source.stop();}catch{}v.source.disconnect();v.gain.disconnect();}voices.clear();stopLoops();}

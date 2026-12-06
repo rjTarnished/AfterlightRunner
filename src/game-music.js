@@ -1,7 +1,8 @@
+import {assetUrl} from './asset-url.js';
 export function createGameMusic(button) {
   const tracks = {
-    menu: new Audio('CodexAsset/MENUMUSIC.mp3'),
-    running: new Audio('CodexAsset/ingamemusic.mp3'),
+    menu: new Audio(assetUrl('CodexAsset/MENUMUSIC.mp3')),
+    running: new Audio(assetUrl('CodexAsset/ingamemusic.mp3')),
   };
   for (const track of Object.values(tracks)) {
     track.loop = true;

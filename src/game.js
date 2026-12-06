@@ -1,3 +1,4 @@
+import {assetUrl} from './asset-url.js';
 import {updatePixelNumber} from './pixel-number.js';
 import {createAirThreatScene} from './air-threat-scene.js';
 import {createAirThreats} from './air-threats.js';
@@ -178,9 +179,10 @@ window.addEventListener('keydown',e=>{if(shopDialog.open||mode==='tutorial'||(e.
 if(!androidShell)window.addEventListener('blur',()=>{if(mode==='running')pause();});
 window.addEventListener('afterlight:pause',()=>{if(mode==='running')pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='running')pause();});
 const boot=window.afterlightBoot;
+const fetchAsset=path=>fetch(assetUrl(path));
 const localTextures=new Map();
 function loadTexture(path){
- if(!androidShell)return Assets.load(path);
+ if(!androidShell&&!globalThis.afterlightAssetUrl)return Assets.load(path);
  boot.stage('Loading '+path.slice(path.lastIndexOf('/')+1));
  if(!localTextures.has(path)){
   localTextures.set(path,new Promise((resolve,reject)=>{
@@ -192,7 +194,7 @@ function loadTexture(path){
     catch(error){reject(error);}
    };
    image.onerror=()=>{clearTimeout(timer);reject(Error('Could not read '+path));};
-   image.src=path;
+   image.src=assetUrl(path);
   }));
  }
  return localTextures.get(path);
@@ -209,7 +211,7 @@ function clearPointer(event) {
 app.canvas.addEventListener('pointerup', clearPointer);
 app.canvas.addEventListener('pointercancel', clearPointer);
 boot.stage('Reading runner settings');
-const config=originalCharacter?await (await fetch('Assets/Sprites/animations.json')).json():null;
+const config=originalCharacter?await (await fetchAsset('Assets/Sprites/animations.json')).json():null;
 const clips={};
 for(const key of originalCharacter?['run','jump','vault']:[]){
  const sheet=await loadTexture('Assets/Sprites/'+config.animations[key].image);
@@ -220,7 +222,7 @@ for(const key of originalCharacter?['run','jump','vault']:[]){
 }
 if(!originalCharacter&&!codexArt){
  for(const key of ['run','jump','land','slide','recover']){
-  const meta=await (await fetch('Assets/Sprites/rendered/'+key+'.json')).json();
+  const meta=await (await fetchAsset('Assets/Sprites/rendered/'+key+'.json')).json();
   const sheet=await loadTexture('Assets/Sprites/rendered/'+meta.image);
   const frames=Array.from({length:meta.frameCount},(_,i)=>new Texture({source:sheet.source,frame:new Rectangle(i%meta.columns*meta.frameWidth,Math.floor(i/meta.columns)*meta.frameHeight,meta.frameWidth,meta.frameHeight)}));
   clips[key]={frames,maxHeight:meta.displayHeight,fps:meta.fps,anchor:meta.anchor};
@@ -232,7 +234,7 @@ const pursuitTexture=trimSceneryTexture(await loadTexture('CodexAsset/pursuer-dr
 if(codexArt){
  if(pixelCourier){
   const base='CodexAsset/courier-pixel-v2/';
-  const [meta,display]=await Promise.all([fetch(base+'courier-pixel-v2.sheet.json').then(r=>r.json()),fetch(base+'display.json').then(r=>r.json())]);
+  const [meta,display]=await Promise.all([fetchAsset(base+'courier-pixel-v2.sheet.json').then(r=>r.json()),fetchAsset(base+'display.json').then(r=>r.json())]);
   const sheet=await loadTexture(base+'courier-pixel-v2.sheet.png');sheet.source.scaleMode='nearest';
   for(const tag of meta.meta.frameTags){
    const frames=meta.frames.slice(tag.from,tag.to+1).map(({frame:b})=>new Texture({source:sheet.source,frame:new Rectangle(b.x,b.y,b.w,b.h)}));
@@ -261,7 +263,7 @@ if(codexArt){
  }
  if(pixelodMotion){
   const base='CodexAsset/pixelod/run-'+(redrawnMotion?'redrawn':pixelodColors);
-  const [meta,display]=await Promise.all([fetch(base+'.sheet.json').then(r=>r.json()),fetch(base+'-display.json').then(r=>r.json())]);
+  const [meta,display]=await Promise.all([fetchAsset(base+'.sheet.json').then(r=>r.json()),fetchAsset(base+'-display.json').then(r=>r.json())]);
   const texture=await loadTexture(base+'.sheet.png');texture.source.scaleMode='nearest';
   clips.run={frames:meta.frames.map(({frame:b})=>new Texture({source:texture.source,frame:new Rectangle(b.x,b.y,b.w,b.h)})),maxHeight:display.displayHeight,fps:display.fps||11,anchor:{x:.5,y:1}};
  }
@@ -344,7 +346,7 @@ for(const [row,key] of ['ready','attack','down'].entries())officerAtlas[key]={fr
 let batFrames=null;
 if(!legacyEncounters){
  const base='CodexAsset/pixelod/bat-officer-fullbody.sheet';
- const [batSheet,batData]=await Promise.all([loadTexture(base+'.png'),fetch(base+'.json').then(response=>response.json())]);
+ const [batSheet,batData]=await Promise.all([loadTexture(base+'.png'),fetchAsset(base+'.json').then(response=>response.json())]);
  batSheet.source.scaleMode='nearest';
  batFrames=Object.values(batData.frames).map(({frame})=>new Texture({
   source:batSheet.source,frame:new Rectangle(frame.x,frame.y,frame.w,frame.h),
@@ -366,7 +368,7 @@ const atmosphere=new Graphics();scene.addChildAt(atmosphere,scene.getChildIndex(
 let catwalk=null;
 if(!districtCity){
 const facadeSource=await loadTexture('CodexAsset/wet-catwalk-facade-v1.png');facadeSource.source.scaleMode='nearest';
-const facadeFrame=await(await fetch('CodexAsset/wet-catwalk-facade-v1.json')).json();
+const facadeFrame=await(await fetchAsset('CodexAsset/wet-catwalk-facade-v1.json')).json();
 catwalk=createCatwalkFacade(new Texture({source:facadeSource.source,frame:new Rectangle(facadeFrame.x,facadeFrame.y,facadeFrame.w,facadeFrame.h)}));scene.addChildAt(catwalk.layer,scene.getChildIndex(silhouette));
 }
 const droneSquad=createDroneSquad(pursuitTexture,pursuer);scene.addChildAt(droneSquad.layer,scene.getChildIndex(fx));

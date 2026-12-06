@@ -740,3 +740,8 @@ npm.cmd run dev then http://localhost:3000/ . Desktop: Space/Up jump, Down slide
 - Jump now requires an upward swipe on touchscreens. Keyboard jump still works. Removed prototype art links from the pause menu and moved the katana button to the safe-area lower left.
 - All 161 tests passed. Chrome phone emulation verified that tapping stays grounded, swiping up jumps, the katana appears on the lower left, and the pause menu has no art links.
 - Rebuilt and verified the signed APK, including the one-time tutorials. Android device testing remains pending.
+
+## Standalone browser build (2026-12-06)
+
+- Run npm.cmd run build:html to generate Afterlight.html. Open it directly in Chrome to play offline without a server. The HTML embeds the same game assets used by the Android packager and is excluded from source commits.
+- All 161 tests passed. Chrome opened the file with HTTP and HTTPS blocked and verified the menu, shop, swipe jump, sound decoding and music playback. The generated file is about 99 MB. Attach it to a GitHub Release to distribute it.
