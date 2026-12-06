@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-19",
+  "tool": "built-in imagegen",
+  "assets": [
+    {
+      "file": "env1-far-v3.png",
+      "prompt": "Original panoramic pixel-art background for side-view cyberpunk runner. Use reference ONLY for general cool blue violet neon night city atmosphere, DO NOT copy layout, text, signs, imagery. Wide 2:1 opaque full canvas. Deep layered city canyon, slim varied towers, elevated transit rails, restrained fuchsia cyan lights, distant blue haze. Different skyline architecture from reference, asymmetric varied silhouettes, no people cars rain or foreground floor. No readable lettering, no arrows. Calm contrast for gameplay. Strong crisp pixel clusters retro game.",
+      "references": [
+        "E:/PixiJS/CodexAsset/NEWBACKGROUND.png"
+      ],
+      "transparent": false
+    },
+    {
+      "file": "env2-far-v3.png",
+      "prompt": "Original wide 2:1 opaque pixel-art cyberpunk city background for side-view runner. Reference ONLY mood: dense luminous teal commercial district, magenta light, amber storefront windows and deep indigo shadow. Original architecture arranged in side elevation with distant tall buildings, layered urban depth and overhead transit ribbons, no perspective street floor, no humans, vehicles, rain, arrows, readable lettering or copied logos. No recognizable reference signs or composition. Large clean pixel clusters, cinematic subdued backdrop for gameplay.",
+      "references": [
+        "E:/PixiJS/CodexAsset/environment 2 reference.png"
+      ],
+      "transparent": false
+    },
+    {
+      "file": "env2-mid-v3.png",
+      "prompt": "NEW ORIGINAL wide 2:1 transparent pixel-art side-view commercial district architecture layer. Reference mood ONLY, not layout/signs. Irregular cluster of dark teal industrial and commercial buildings, varied stepped roof heights, cylindrical vents, rooftop equipment, cable conduits, subtle bright cyan and magenta window panels integrated ON walls. Tall narrow architecture and broad low stores vary silhouette. Top half largely transparent around rooftops, lower half architecture continues to bottom. Flat side elevation, no floor, no people cars signs lettering arrows or copied objects. Transparent sky essential, pixel clusters crisp, muted contrast. No balconies needed.",
+      "references": [
+        "E:/PixiJS/CodexAsset/environment 2 reference.png"
+      ],
+      "transparent": true
+    }
+  ],
+  "actions": {
+    "file": "encounter-actions-v3.png",
+    "prompt": "Game pixel-art action sprite sheet, exactly SIX columns and THREE rows, 18 separate fullbody frames spaced in equal cells on transparent background, no overlaps/cutoffs. Match reference adult anime courier: purple ponytail with teal tips, dark cropped jacket red shoulder patch, black pants belt bag, teal sneakers. All sideview facing RIGHT, same proportions every cell. Row1 six sequential strenuous ONE-HANDED wall-climb poses: one arm reaches above head grip ledge, hanging body with bent knees, pulling slowly on ONE arm, other hand braced abdomen then pressing ledge, shoulder struggling, knee over ledge, crouched atop recovering. Do not draw wall or props. Row2 six sequential WIDE forward shoulder roll dodge: low lunge forward, hand touches floor, tucked head with rounded back, fully curled forward somersault, feet swing forward into low squat, spring back to running. Row3 six sequential non-graphic shot defeat: chest hit recoils backward with hand on chest, loses balance pitching forward, knees buckle, forward shoulder tumble, collapsed side pose, still collapsed. Small dark red mark on jacket chest only, no gore. Clean pixel clusters, transparentbackground, six equalwidthcolumns threeequalheightrows, each posecomplete with margin, no text shadows environment or lines.",
+    "reference": "CodexAsset/traversal-actions-v1.png"
+  },
+  "policy": "Reference images used for broad mood only, never loaded at runtime. Originals preserved. New action artwork is temporary; contact/anatomy remain approximate."
+}

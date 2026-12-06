@@ -1,0 +1,157 @@
+{
+  "frames": [
+    {
+      "filename": "run-32 0.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    },
+    {
+      "filename": "run-32 1.png",
+      "frame": {
+        "x": 115,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    },
+    {
+      "filename": "run-32 2.png",
+      "frame": {
+        "x": 230,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    },
+    {
+      "filename": "run-32 3.png",
+      "frame": {
+        "x": 345,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    },
+    {
+      "filename": "run-32 4.png",
+      "frame": {
+        "x": 460,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    },
+    {
+      "filename": "run-32 5.png",
+      "frame": {
+        "x": 575,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 115
+      },
+      "duration": 91
+    }
+  ],
+  "meta": {
+    "app": "Pixelod Skill",
+    "version": "1.0",
+    "image": "run-32.sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 690,
+      "h": 115
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "run",
+        "from": 0,
+        "to": 5,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "rows": 1
+  }
+}

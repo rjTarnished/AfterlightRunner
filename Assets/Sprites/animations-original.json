@@ -1,0 +1,12 @@
+{
+  "version": "original-v1",
+  "columns": 6,
+  "rows": 6,
+  "fps": 24,
+  "animations": {
+    "run": { "image": "SpritesheetRunner2DAnimation.png", "label": "Run", "loop": true },
+    "jump": { "image": "JumpAnimationRunner.png", "label": "Jump", "loop": false },
+    "hop": { "image": "SpiresheetRunner2DAnimationHop.png", "label": "Hop", "loop": false },
+    "vault": { "image": "SpiresheetRunner2DAnimationHopOverSmallObjects.png", "label": "Hop over", "loop": false }
+  }
+}

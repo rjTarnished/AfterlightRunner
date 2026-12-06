@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-20",
+  "tool": "built-in imagegen",
+  "assets": [
+    {
+      "file": "indoor-lab-back-v2.png",
+      "prompt": "NEW ORIGINAL pixel-art background panorama for a 2D sideview cyberpunk parkour runner. Reference image is mood/material inspiration ONLY, do NOT copy layout, characters, UI, text, lab pod shapes or branding. Wide 2:1 opaque background, flat orthographic side elevation. Dark abandoned industrial research/service hall, slate concrete and worn blue-gray steel, recessed large equipment bays, varied cylindrical coolant processors with opaque smoked glass, power cabinets, hanging cables, thick pipes, small dim cyan diagnostic screens, amber warning indicators and sparse muted red wires. Overhead practical lamps create distinct cool light pools, deep recesses, subtle low floor haze. Different ORIGINAL arrangement: off-center two large horizontal processing drums, a tall service shaft, grouped slim vertical coolant vessels, maintenance recesses, overhead cable trays. Clear intentionally large pixel clusters, game-ready low contrast behind a bright character, NOT painterly or photoreal. Full rectangular image covers entire canvas, architecture extends to bottom, no foreground playable platform, no people, animals, silhouettes, vehicles, weapons, floating objects, signs, readable text, HUD or watermarks. No outdoor sky. Top and bottom dark neutral structure, compatible dark vertical service columns at left/right edges for mirrored tiling.",
+      "references": [
+        "E:/PixiJS/CodexAsset/IndoorREFerence.jpg"
+      ],
+      "transparent": false
+    },
+    {
+      "file": "indoor-lab-mid-v2.png",
+      "prompt": "NEW ORIGINAL transparent pixel-art midground architecture layer for a 2D cyberpunk runner industrial indoor laboratory. Reference mood ONLY, no copied objects, arrangement, UI, lettering or people. Wide panoramic2:1 transparent PNG. A sparse set of 3 separated structural clusters across the canvas with lots of transparent space between them: worn steel service column with overhead bundled red/black cables; a pair of tall dark smoked coolant cylinders and a small attached dim cyan terminal; a deep utility cabinet with ribbed pipes and a ventilation housing. Ground-aligned clusters end at the same baseline near bottom, no cast shadows/floor/sky/back wall. Muted navy charcoal steel, restrained coolcyan edge lights, small amber bulbs, no bright glowing silhouettes. Flat sideview orthographic, intentional crisp limited pixel clusters. These are background props behind the player, not obstacles. No people/animals/vehicles/text/logos/arrows or copied reference shapes. Isolated on genuine TRANSPARENT background with ample clear margins.",
+      "references": [
+        "E:/PixiJS/CodexAsset/IndoorREFerence.jpg"
+      ],
+      "transparent": true
+    }
+  ],
+  "platformReference": "platformvariationref.png",
+  "platformUse": "Original code-native structural block/deck/bridge designs and reachable gaps; reference image is not a runtime texture.",
+  "originalsPreserved": true
+}

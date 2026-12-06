@@ -1,0 +1,10 @@
+{
+  "tool": "built-in imagegen",
+  "asset": "wet-catwalk-facade-v1.png",
+  "prompt": "Use case stylized-concept. Original 2D pixelart environment asset for a side scrolling cyberpunk runner. Attached pictures/GIFcontactsheet are STYLE/MATERIAL references only, do not copy locations, typography, characters or exact architecture. Create a wide SIDE-ON ORTHOGRAPHIC modular elevated rooftop CATWALK FRONTAGE strip, aspect about3:1. Entire asset one horizontal tile. TOP narrow wet dark steel walking lip with scuffed cobblestone/brick inset paving, exposed iron beam underneath, triangular cross-braced steel supports and hanging orange/black utility cables. BELOW beam a moody aged bluegray brick service facade, inset warm amber lit shop windows, utility door, ventilation shutters, patched metal seams, one small original vertical magenta neon geometric sign with NO actual letters, drippy rain staining, soft blue ambient haze and restrained pink reflected light. Pixelart crisp squareclusters 1-3px deliberate detail, dirty industrial lived-in vibe, not clean sci-fi spaceship panels. Main structure dark/low contrast, neon small controlledaccents; bright sparse lamp pools. Flat strictsideview no perspective receding ground. Keep left and right edges similar brick and beam pattern for horizontal repeat. No people, drones, cars, no player, NO HUD/text/logos/watermarks, no arrows. Opaque full rectangular environment texture, no sky/background city, no gameplay obstacles on top. Use only original design based on mood and broad material cues from refs.",
+  "references": [
+    "REFERENCEATMOSPHERE.jpg",
+    "PLATFORMREFERENCE.jpg",
+    "backgroundvibe.gif (decoded inspection contact sheet)"
+  ]
+}

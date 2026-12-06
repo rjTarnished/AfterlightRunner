@@ -1,0 +1,8 @@
+{
+  "source": "sniper-side-v1.png",
+  "output": "sniper-down-v1.png",
+  "tool": "built-in imagegen",
+  "prompt": "Edit this exact side-profile sniper sprite for a second aiming angle. Preserve the SAME armored character, helmet design, narrow magenta visor, cyan/navy palette, pixel cluster style and kneeling legs/boots on a level horizontal baseline. Keep strict orthographic side view facing RIGHT. Change the upper-body pose and both arms so the rifle stock stays against the shoulder and the entire long scoped rifle aims diagonally DOWN toward the right at about 35 degrees below horizontal, as a rooftop marksman aiming down at a street target. Rifle straight, hands anatomically gripping it. Do NOT rotate the whole figure or ground baseline, do NOT leave rifle horizontal, do NOT use threequarter perspective. Full figure and entire rifle barrel visible with padding; isolated genuine transparent background, no floor, shadow, laser beam, scenery, text or muzzle flash. Single sprite. Retain exact identity and low-resolution pixel look, avoid extra detail or blur.",
+  "originalPreserved": true,
+  "role": "Downward aiming pose edit; boots retain level baseline. Paired with level side-profile asset."
+}

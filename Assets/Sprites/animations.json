@@ -1,0 +1,12 @@
+{
+  "version": "clean-v1",
+  "columns": 6,
+  "rows": 6,
+  "fps": 24,
+  "animations": {
+    "run": { "image": "clean-run.png", "label": "Run", "loop": true },
+    "jump": { "image": "clean-jump.png", "label": "Jump", "loop": false },
+    "hop": { "image": "clean-hop.png", "label": "Hop", "loop": false },
+    "vault": { "image": "clean-vault.png", "label": "Hop over", "loop": false }
+  }
+}

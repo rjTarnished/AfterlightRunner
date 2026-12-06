@@ -1,0 +1,21 @@
+{
+  "image": "slide.png",
+  "source": "../3D/model-animated.glb",
+  "sourceClip": "run_slide_recover",
+  "sourceRange": [
+    0.75,
+    2.55
+  ],
+  "frameCount": 32,
+  "columns": 8,
+  "rows": 4,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "fps": 17.222222222222225,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.97
+  },
+  "displayHeight": 179.98788924439918,
+  "rootMotionRemoved": true
+}

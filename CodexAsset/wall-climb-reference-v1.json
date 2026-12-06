@@ -1,0 +1,42 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-21",
+  "asset": "wall-climb-reference-v1.png",
+  "characterReference": "character-illustratedEDIT.png",
+  "motionReference": {
+    "file": "Beginner Parkour Tutorial.mp4",
+    "duration": 4.5045,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "samples": [
+      0.041708,
+      0.291958,
+      0.583917,
+      0.834167,
+      1.126125,
+      1.376375,
+      1.668333,
+      1.918583,
+      2.210542,
+      2.460792,
+      2.75275,
+      3.003,
+      3.294958,
+      3.586917,
+      3.837167,
+      4.129125
+    ],
+    "method": "Native browser playback requestVideoFrameCallback; read-only debug contact sheet .browser-test/wall-reference-contact.png",
+    "beats": "approach/reach, two-hand catch, wall-foot brace, arm pull, palm press, leg over"
+  },
+  "prompt": "Create an ORIGINAL pixel-art wall climb animation sheet of ONLY the exact adult female game courier in the first reference. Preserve her small adult head, body proportions, compact purple ponytail teal tips, dark cropped jacket red shoulder emblem, black pants/belt pouch and teal sneakers. Do not redesign her face or make her chibi/cuter. The second reference is video pose study ONLY: use its wall-foot brace, arm pull, press and leg-over mechanics, NOT the person, clothes, trees, wall, watermark or environment. Exactly FIVE equal columns TWO equal rows =10 separate full-body poses, 5:2 landscape ratio, transparent background alpha zero, no haze/noise/text/labels or drawn wall. Profile faces RIGHT throughout. Consistent body/head size and pixel grid, crisp square pixel clusters as if character were64px tall then enlarged nearest neighbor, dark outlines and limited palette matching reference1. Generous transparent gutters all sides. Read in sequence: 1 rising reach with both hands up/right to unseen ledge, legs trailing; 2 two-hand edge catch, arms nearly straight, hips BELOW hands, front shoe braced on vertical wall; 3 supported hang, one bent foot firm against wall near waist and other leg hanging downward; 4 elbows bend, body pulls close to wall, raised knee drives upward; 5 chest comes ABOVE unseen rim, palms press down near chest/waist, braced wall foot still lower; 6 strong straight-arm support with shoulders above palms, tuck one knee toward top; 7 one knee/foot hooks onto top, body leans over supporting hands; 8 trailing leg swings up and through with hands still supporting; 9 crouched front foot planted on top, one hand releases; 10 low running push-off facing right. Frame-to-frame weight transfer must be clear: FOOT PUSH plus ARM PULL, then PALM PRESS then LEG OVER. Early frames must have dangling legs BELOW the high grip, not a crouch magically floating upward. Keep hands attached to wrists and shoes attached to legs, no repeated poses. Character alone; no actual floor/wall/ledge (runtime draws surfaces). Exactly10 clean frames with same character identity.",
+  "layout": {
+    "columns": 5,
+    "rows": 2,
+    "frames": 10
+  },
+  "integration": "Opt-in ?climb=reference or ?training=climbref. Existing default artwork preserved. Sprite extraction/contacts use source landmarks; no video imagery is rendered in gameplay.",
+  "limits": "Reference-informed generated sprites, not motion capture or a guaranteed identity/pose match. Anatomy and contact need visual review."
+}

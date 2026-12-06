@@ -1,0 +1,28 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-20",
+  "asset": "baton-officer-actions-v1.png",
+  "reference": "sniper-connected-v2.png",
+  "columns": 6,
+  "rows": [
+    "ready",
+    "attack",
+    "down"
+  ],
+  "framesPerRow": 6,
+  "generationPrompt": "Create a production 2D PIXEL ART animation spritesheet based on the attached armored cyberpunk police character. Preserve its navy segmented armor, cyan light strips, magenta visor and heavy boots, but COMPLETELY REMOVE rifle, scope, gun, kneeling pose. This is a STANDING melee police baton officer facing LEFT toward a runner approaching from left. Weapon: one black/steel police nightstick baton with short cyan illuminated strip, about forearm length, visibly held in right/front hand in every pose. No firearms, no floating parts, no aura. Hard square pixel clusters, limited dark blue/cyan/magenta palette, same proportions and head size across all frames. Transparent background. Sheet EXACTLY SIX equal columns and THREE equal rows =18 separate full-body frames, landscape 2:1 canvas. Each frame centered in its cell with generous gutters; no part crosses a cell. Native sprite appearance about 64 pixels tall, enlarged with nearest-neighbor crisp edges. NO text labels, dividers, floor, shadows, VFX or scenery. Same baseline near bottom of every cell, including fallen bodies. ROW 1 (6 frames): seamless idle STANDING guard, both feet on ground, slightly bent knees, baton down near hip, breathing weight shifts (not running, not kneeling). ROW 2 (6 frames): one attack sequence facing LEFT: 1 ready guard; 2 raise baton behind helmet with elbow bent; 3 maximum anticipation baton overhead; 4 lunge LEFT and swing baton down-left at chest height; 5 follow-through leaning left baton at waist height; 6 recover to standing guard. Both arm joints, torso, hips and legs articulate, not just weapon movement. ROW 3 (6 frames): knocked backward RIGHT by a low slide from LEFT: 1 legs swept forward left, torso recoils right; 2 loses balance, arms/baton spread and hips drop; 3 falls right with bent knees; 4 lands on right side/back bracing elbow; 5 lies still on ground head toward RIGHT boots toward LEFT with baton in hand; 6 same settled fallen pose. Important: progressive knockdown changes anatomy pose, no in-place somersault or rigid-body rotation, and fallen torso rests on SAME floor baseline as standing feet. Exactly 18 poses, fixed frame layout, no clipping.",
+  "cleanupPrompt": "Edit this exact 6-column 3-row sprite sheet. KEEP ALL 18 character poses, cell positions, dimensions, colors and armor/baton silhouettes EXACTLY. Fix background transparency only: remove EVERY bit of gray haze, blue halo, grain, noisy black specks and background texture between sprites. All non-character pixels must be perfectly transparent alpha zero. Crisp clean sprite silhouettes with fully opaque flat pixel colors, no glowing aura or partial-opacity fringe. Preserve only each officer and the baton physically held in their hand. Do not invent or change animation poses. No floor, shadows, labels or scenery. Actual transparent PNG background, not a painted checkerboard.",
+  "timing": {
+    "readyFps": 7,
+    "attack": "distance-driven windup; contact frame3, follow-through frame4, recovery frame5",
+    "downFrameStops": [
+      0,
+      0.09,
+      0.19,
+      0.3,
+      0.42,
+      0.52
+    ]
+  },
+  "integration": "Common standing scale, idle boot pivots per source column, supported foot/body baseline; no rigid sprite rotation. Hero assets untouched."
+}

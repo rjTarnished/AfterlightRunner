@@ -1,0 +1,12 @@
+{
+  "image": "SpritesheetRunner2DAnimation.png",
+  "columns": 6,
+  "rows": 6,
+  "frameWidth": 404,
+  "frameHeight": 504,
+  "frameCount": 36,
+  "order": "row-major",
+  "fps": 24,
+  "anchor": { "x": 0.5, "y": 1 },
+  "animations": { "run": { "from": 0, "to": 35, "loop": true } }
+}

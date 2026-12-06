@@ -1,0 +1,8 @@
+{
+  "source": "SNIPER.png",
+  "output": "sniper-side-v1.png",
+  "tool": "built-in imagegen",
+  "prompt": "Edit the supplied SNIPER game asset, preserve this exact cyberpunk armored marksman identity and pixel-art style: navy/black segmented armor, cyan edge lights, hot pink narrow visor, long scoped tech rifle, kneeling on one knee. Correct ONLY perspective/pose to a strict orthographic SIDE PROFILE facing RIGHT, rifle barrel horizontal pointing directly right parallel to image plane. Helmet, torso, kneeling legs, boots and rifle all true side view, no threequarter view, no foreshortening. Keep both hands plausibly on rifle, stock planted at shoulder, rear knee and front boot share same horizontal ground baseline. Full figure plus entire rifle with padding, isolated TRANSPARENT background, no ground shadow, no scenery, no labels, no muzzle flash. Crisp low-resolution pixel clusters matching input, not smooth illustration. This is an edit of user-owned generated game asset, not a new character. Single sprite only.",
+  "originalPreserved": true,
+  "role": "User supplied generated game asset, edited to side profile; not a reference-only image."
+}

@@ -1,0 +1,31 @@
+// Development-only import bridge. Original artwork is never modified.
+import {createCanvas,loadImage} from './vendor/pixelod/node_modules/@napi-rs/canvas/index.js';
+import {importImage} from './vendor/pixelod/lib/importer.js';
+import {createDocument,saveDocument} from './vendor/pixelod/lib/document.js';
+import {locateSpriteFrames} from '../src/sprite-layout.js';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+const work='tools/pixelod-work',out='CodexAsset/pixelod';
+await mkdir(work,{recursive:true});await mkdir(out,{recursive:true});
+const source='CodexAsset/character-illustratedEDIT.png',image=await loadImage(source);
+const canvas=createCanvas(image.width,image.height),ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+const bounds=locateSpriteFrames(ctx.getImageData(0,0,image.width,image.height).data,image.width,image.height)[0];
+const factor=.5,cell=Math.ceil(Math.max(...bounds.map(b=>Math.max(b.w,b.h)))*factor)+8;
+const strip=createCanvas(cell*6,cell),s=strip.getContext('2d');s.imageSmoothingEnabled=false;
+for(const [i,b] of bounds.entries())s.drawImage(image,b.x,b.y,b.w,b.h,i*cell+cell/2-b.w*factor/2,cell-b.h*factor,b.w*factor,b.h*factor);
+const input=work+'/run-input.png';await writeFile(input,strip.toBuffer('image/png'));
+const colors=Number(process.argv[2]||32),name='run-'+colors;
+const imported=await importImage(input,{name,grid:cell*6,gridHeight:cell,colors,resample:'nearest'});
+const doc=createDocument({name,width:cell,height:cell,palette:imported.palette,frames:6});
+doc.tags=[{name:'run',from:0,to:5}];
+for(let i=0;i<6;i++){doc.frames[i].duration=91;doc.frames[i].layers[0].grid=imported.frames[0].layers[0].grid.map(row=>row.slice(i*cell,(i+1)*cell));}
+const path=work+'/'+name+'.pixel.json';saveDocument(doc,path);
+const cli=args=>execFileSync(process.execPath,['tools/vendor/pixelod/pixelart.js',...args],{stdio:'inherit'});
+cli(['render',path,'--all','--scale','2','--out',out+'/'+name+'-strip.png']);
+cli(['render',path,'--frame','2','--onion','--scale','4','--out',out+'/'+name+'-onion.png']);
+cli(['export',path,'--format','sheet','--cols','6','--scale','1','--out',out]);
+cli(['export',path,'--format','gif','--scale','3','--out',out]);
+const lint=execFileSync(process.execPath,['tools/vendor/pixelod/pixelart.js','lint',path,'--max-colors',String(colors),'--json'],{encoding:'utf8'});
+await writeFile(out+'/'+name+'-lint.json',lint);
+await writeFile(out+'/'+name+'-display.json',JSON.stringify({source,displayHeight:Math.max(...bounds.map(b=>b.h))*factor,cell,colors,frames:6,scale:factor},null,2));
+const report=JSON.parse(lint);console.log(JSON.stringify({stats:report.stats,findings:report.findings.map(f=>({code:f.code,frame:f.frame}))},null,2));

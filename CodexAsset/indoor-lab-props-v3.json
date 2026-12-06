@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-21",
+  "tool": "built-in imagegen",
+  "prompt": "Create an original game prop atlas matching the two provided industrial lab style references: textured crisp pixel art, worn dark blue-grey steel, rivets, seams, pipes, restrained cyan screens and amber lights, 2D side view frontal elevation, no isometric perspective. Transparent background. Exactly four separate props arranged in ONE horizontal row, equal-width cells, generous transparent margins between cells, all feet at same baseline. Left to right: 1 tall closed sliding security doorway with integrated frame and small keypad, 2 a low stack of three rugged industrial storage cases, 3 freestanding ventilation compressor with duct housing and support feet, 4 freestanding maintenance computer terminal with angled cyan screen and solid pedestal. Every object entirely inside its own quarter of the canvas, no cables crossing cells, no wall or floor background, no cast shadows outside props, no text labels. Match reference pixel density, detailed weathering and beveled metal shading, avoid flat geometric placeholder look. These are BACKGROUND scenery, not gameplay obstacles. Wide landscape atlas.",
+  "references": [
+    "indoor-lab-mid-v2.png",
+    "indoor-lab-back-v2.png"
+  ],
+  "transparent": true,
+  "layout": "Four equal horizontal cells; alpha-trimmed texture views at runtime, original bitmap preserved.",
+  "use": "Background door, storage, vents, service terminal. Not gameplay obstacles.",
+  "cutoutPrompt": "Remove ALL white/grey background and cast shadows from this four-prop game atlas. Keep the four metal props and their positions, sizes, appearance exactly the same. Output genuinely TRANSPARENT PNG with alpha=0 everywhere around/between the four objects. No white backdrop, no checkerboard painted in, no floor or contact shadow, no soft shadow/halo. The metal objects must remain opaque. Preserve wide atlas dimensions/layout and margins. This is a production cutout asset, transparency is mandatory.",
+  "rejectedDraft": "indoor-lab-props-v3-opaque-draft.png (not loaded by the game)"
+}

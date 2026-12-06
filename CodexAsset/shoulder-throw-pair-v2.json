@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-20",
+  "asset": "shoulder-throw-pair-v2.png",
+  "references": [
+    "character-illustratedEDIT.png",
+    "baton-officer-actions-v1.png"
+  ],
+  "prompt": "Create a game-ready PIXEL ART paired animation of a SHOULDER THROW / OVER-THE-SHOULDER FORWARD FLIP. Exact two identities in reference sheets: adult female runner purple ponytail teal tips, navy cropped jacket/red shoulder emblem black trousers teal sneakers; male armored officer navy/cyan armor magenta visor and cyan baton in his hand. Match proportions and flat pixel shading, no redesign. Transparent PNG alpha zero, no haze scenery floor shadows text or labels. EXACT FIVE equal columns TWO equal rows =10 square cells. Each cell contains BOTH full characters, same size across all frames, heroine standing feet on identical floor baseline near cell bottom. Keep at least 16px empty gutters on each cell edge, especially ABOVE the inverted officer's boots. Native 64-pixel-style sprites enlarged crisp nearest neighbor. Leave headroom above standing heroine for the lifted officer. Timeline reads top row left to right then bottom row: 1 heroine LEFT faces RIGHT grabs officer's wrist/arm on RIGHT; 2 heroine pivots to face LEFT, back against officer chest, ducks under his captured arm; 3 heroine bends knees with officer's chest loaded ACROSS her upper back/SHOULDER, his BOTH FEET CLEARLY OFF GROUND; 4 heroine straightens through legs then folds forward, pulls arm over shoulder: officer's HIPS RISE ABOVE HIS HELMET; 5 full visible INVERTED officer over heroine's shoulder, both BOOTS POINTING UP, helmet DOWN toward LEFT, heroine planted and bent forward with hand grip still connected; 6 officer FLIPS FORWARD LEFT over her shoulder, legs travel up/over, torso rotates head-down then back-down; 7 officer rotating onto back LEFT of heroine, boots high and back close to floor, heroine keeps sleeve grip; 8 officer lands flat on BACK on LEFT, heroine crouches then steadies while holding arm; 9 officer remains fallen LEFT, heroine releases and turns RIGHT; 10 heroine takes first running step RIGHT with fallen officer LEFT. Critical middle frames3-7 MUST show fully airborne officer bodily rotating UPSIDE DOWN across shoulder, NOT kneeling, leg sweep, low trip, arm drag, simple bend or rigid standing pose. NO extended blocking leg. Officer goes from standing-right to lifted across shoulder to inverted-boots-up to landing-left, in a single continuous forward flip. No suplex/backward arch. Full silhouettes in every cell. Both characters keep same face/hair/armor/size throughout. Exactly10 paired poses, no overlapping neighbouring cells.",
+  "rows": 2,
+  "columns": 5,
+  "pairedFrames": 10,
+  "recovery": "Two approved core running frames, with original officer down pose drawn separately",
+  "inputWindow": 0.25,
+  "duration": 1.08,
+  "impactProgress": 0.54,
+  "sourceCoordinates": "Measured gutters, runner pivots and row-specific floor anchors in src/judo-layout.js",
+  "note": "Shoulder load -> hips above helmet -> inverted over-shoulder flip -> back landing. Replaces body-drop counter art; original sources preserved."
+}

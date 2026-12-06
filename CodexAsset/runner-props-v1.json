@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-21",
+  "tool": "built-in imagegen",
+  "prompt": "Create ORIGINAL pixel-art game prop atlas for a 2D side-scrolling cyberpunk runner. First two images are inspiration ONLY: borrow reinforced crate construction and worn tech/neon material language, DO NOT copy their designs, logos, text, composition. Third image is current game art: match its muted blue-grey steel shading, pixel density, restrained cyan and amber details with small plum accents. Exactly SIX isolated objects arranged THREE COLUMNS by TWO ROWS in equal cells, ample clear gutters. Genuine transparent alpha background, NO white/grey backdrop, floor, ground, shadow or glow outside silhouette. Orthographic front/side elevation for flat 2D gameplay, no isometric perspective. TOP ROW left: LOW WIDE vaultable cargo case, rectangular flat horizontal hand-plant top, width:height 70:48, reinforced off-white worn panels on charcoal frame, muted red recessed latches, small cyan light. TOP center: TALL NARROW power cabinet obstacle width:height 52:76, charcoal steel ribbed front, amber upper edge. TOP right: SLIDE-UNDER maintenance gantry width:height 110:105, two narrow legs and feet supporting a thick overhead hazard-striped beam occupying top40%, bottom60% opening completely TRANSPARENT with no cables across it. Silhouette exactly rectangle exterior, no projections, flat top. BOTTOM left: freestanding cyberpunk access terminal, BOTTOM center: narrow vending unit with smoked glass and dim purple trim, BOTTOM right: squat cable-reel power unit with cyan status. Each bottom object solid on feet. All six entirely inside their cells and each object's bottom aligned near its cell bottom; generous margins. Crisp textured pixel clusters, practical worn metal, no photoreal/3D render smoothness, no text/labels/arrows/people/weapons/logos. Functional readable silhouettes at small game scale. Produce a wide 3:2 atlas.",
+  "references": [
+    "VaultableBoxREF.jpg",
+    "GeneralPropsRef.png",
+    "indoor-lab-mid-v2.png"
+  ],
+  "referenceUse": "Inspiration only; reference files not cropped into runtime assets.",
+  "layout": "3 columns by 2 rows; top: vault, jump, slide. Bottom: access terminal, vending unit, power reel.",
+  "comparison": "?props=old"
+}

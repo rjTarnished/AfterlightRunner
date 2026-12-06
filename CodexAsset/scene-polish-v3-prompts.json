@@ -1,0 +1,29 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-20",
+  "assets": [
+    {
+      "file": "mantle-step-pixel-v3.png",
+      "source": "mantle-step-v2.png",
+      "prompt": "Edit this exact transparent game spritesheet into crisp low resolution PIXEL ART. Preserve EXACTLY the 6 columns by 2 rows, all 12 poses, silhouette proportions, frame order, contact hand/foot positions, transparent empty margins and sheet aspect ratio. Same adult female cyberpunk runner, purple ponytail teal tips, navy cropped jacket red shoulder mark, black trousers teal sneakers. Simplify into consistent square pixel clusters as if each character were 48 pixels tall then nearest-neighbor enlarged. Limited 24-color palette, hard stair-step edges, flat 3 tone shading, no antialiasing, no soft texture or illustrated lines. Do not redesign poses or add frames. Transparent background. This is production pixel style correction, not a new illustration."
+    },
+    {
+      "file": "encounter-actions-pixel-v4.png",
+      "source": "encounter-actions-v3.png",
+      "prompt": "Edit this exact transparent spritesheet into crisp low resolution PIXEL ART. Preserve EXACT 6 columns by 3 rows, all 18 poses in same order, dimensions/proportions, hands feet and margins. Especially preserve bottom row six sequential chest hit / forward collapse poses and last lying still pose. Same adult cyberpunk female purple/teal ponytail, navy jacket red shoulder, black pants teal sneakers. Render as if each standing character is 48 pixels tall then nearest-neighbor enlarged. Consistent square pixel clusters, limited 24 colors, hard stairstep silhouette, flat three-tone shading, no smooth gradients, no anti aliasing or painted detail. No extra frames, no somersault additions. Transparent background.",
+      "usedRows": [
+        2
+      ]
+    },
+    {
+      "file": "sniper-connected-v2.png",
+      "source": "sniper-side-v1.png",
+      "prompt": "Edit this game asset preserving this exact navy/cyan/magenta armored cyberpunk sniper, kneeling pose, side view aiming right, level boot baseline and long rifle. Fix detached floating parts: scope must be visibly mounted to rifle using two solid mounting brackets. All armor, rifle, hands, scope and backpack are physically connected, no floating pieces or aura. Crisp pixel art with hard square pixel clusters at about 64 pixel character height enlarged nearest neighbor, no glow gradients. Transparent background, full actor and full rifle within generous empty margins. Keep silhouette and relative proportions of source. Rifle level. No scenery."
+    },
+    {
+      "file": "sniper-connected-down-v2.png",
+      "source": "sniper-connected-v2.png",
+      "prompt": "Edit this exact pixel art sniper into an alternate downward aim pose: keep kneeling legs, boots, body size, full image dimensions and baseline unchanged. Pivot the arms, entire rifle AND attached scope together down about 22 degrees pointing right/down. Scope has two solid brackets attached to rifle; no floating parts. Same connected navy/cyan/magenta armored character and crisp square pixel art, transparent background, no scenery, preserve full rifle inside image. No whole body rotation. Maintain opaque flat pixel colors, remove surrounding glow haze."
+    }
+  ]
+}

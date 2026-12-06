@@ -1,0 +1,16 @@
+{
+  "tool": "built-in imagegen",
+  "reference": "character-illustratedEDIT.png",
+  "prompt": "Create a new SIX-FRAME looping skating / ground-grinding animation sprite strip for the EXACT SAME adult pixel-art cyberpunk girl in the provided character sheet. Preserve her identity, head/body proportions, navy-purple jacket with small red markings, light cropped shirt, dark pants, utility pouch, purple hair tied back with teal-tipped ponytail, teal-trimmed dark boots. Do NOT redesign or make smoother. Crisp chunky low-resolution pixel art, limited palette, dark outlines, hard alpha, match the reference. Side view facing RIGHT. One horizontal row, SIX equal-width cells, generous transparent gutters, every character fully inside cell, same scale/head size in all frames. Same shoe-ground baseline in all cells, keep her sole flat on ground. New movement: low forward-leaning skate sprint, knees bent, lead foot slides flat forward on teal sole while rear leg pushes back then tucks/recover; arms balanced back/forward, ponytail trails left. Six smoothly sequential poses: balanced glide, rear push, extended rear push, tuck recovery, brief two-foot glide, reset to first pose. All poses maintain roughly same crouched torso/head height. NO jumping/running gait airborne phases. NO wheels, skateboard, rollerblades or changed equipment: futuristic boots grinding their soles across the ground. No sparks, trails, glowing halos, shadows, floor, text, UI, cell borders, background or weapons. Real transparent alpha around each isolated sprite. Preserve reference tiny face and pixel density. Wide strip about 1536x384; feet near bottom with margin. Keep whole feet and ponytail visible.",
+  "layout": "6 columns, one row, immutable alpha-trimmed texture frames",
+  "use": "Boost-only skating experiment. Original artwork preserved.",
+  "rendering": {
+    "frames": 6,
+    "fps": 8,
+    "commonScale": "117 / (max source-frame height / 0.8); crouched display height93.6 world units",
+    "anchors": "Whole-cell horizontal centers; existing measured sole settling after placement",
+    "finish": "Existing1.5-unit pixel grid,32-color palette and binary alpha"
+  },
+  "comparison": "?boostArt=run",
+  "preview": "?training=coins"
+}

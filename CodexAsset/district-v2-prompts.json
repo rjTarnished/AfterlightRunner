@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-19",
+  "tool": "built-in imagegen",
+  "far": {
+    "file": "district-far-v2.png",
+    "prompt": "Use case stylized-concept. NEW ORIGINAL far-background layer for a 2D pixel-art cyberpunk parkour runner, inspired only by broad depth/mood of attached reference contact sheet, DO NOT copy its skyline silhouette, towers, signage, colors or layout. Wide panoramic aspect about2:1. Blue-hour city after rain with a muted mauve-to-deep-blue sky and soft warm peach glow near horizon, layered distant slender apartment towers and stepped industrial silhouettes, sparse warm amber/cyan windows, thin elevated transit ribbons and faint aerial cables, atmospheric blue haze. Interesting varied tower heights and visible air between clusters, generous calm sky upperthird. Strong broad readable pixelclusters, intentional limitedpalette, crisp retrogame art, not photoreal, no painterly blur. Flat orthographic sideview. Distant layer should be low contrast and simplified so foreground runner reads. Full rectangular opaque image covering entirecanvas. Edge-compatible horizon height and dark muted buildings at left/right for repeat. NO foreground platform/floor, NO characters/people, NO cars/vehicles/drones, NO text/logos/signs/watermarks, NO copied referenceobjects. Original distinctive district with staggered observatory-like capped towers and slim skybridges, no recognizable landmarks.",
+    "reference": ".browser-test/reference-vibe-frames.png",
+    "use": "Broad mood/depth inspiration only; reference not loaded by runtime."
+  },
+  "mid": {
+    "file": "district-mid-v2.png",
+    "prompt": "Create an ORIGINAL pixel-art cyberpunk apartment district midground layer for a side-view parkour game. Wide panoramic2:1 transparent PNG. Only architecture: staggered weathered dark navy apartment blocks, steel service balconies, small rooftop water tanks, antenna masts, exposed cables, air conditioners, tiny cyan and warm amber windows, restrained violet light. Clear large pixel clusters. Lower half dense buildings continuing to bottom edge, upper half mostly TRANSPARENT SKY around varied rooftops. Buildings isolated on transparent background, no opaque sky or gradients outside buildings. Flat orthographic side view, no ground plane, no playable platform. No people, vehicles, text, logos or signage. Six prominent simple horizontal service balconies distributed across building fronts around 65%-80% image height, plausible attached brackets. Original arrangement not copied from any reference. Muted low contrast, teal and violet urban nighttime architecture, detailed but readable. Transparent background is essential.",
+    "transparent": true
+  },
+  "limits": "Generated temporary pixel assets. Architecture intentionally repeats in mirrored tiles; no baked people, vehicle orientation or lettering. Original assets preserved."
+}

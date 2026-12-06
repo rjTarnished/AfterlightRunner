@@ -1,0 +1,12 @@
+{
+  "file": "landing-glass-actions-v1.png",
+  "tool": "built-in imagegen",
+  "prompt": "Create a pixel-art action sprite sheet for the EXACT adult cyberpunk female courier in the supplied asset, retaining purple ponytail with teal tips, dark cropped jacket/red shoulder patch, dark pants/belt bags and teal sneakers. Exactly SIX equal columns and THREE rows, 18 complete separately spaced figures on transparent background, all strict side view facing RIGHT. Consistent identity/proportions and crisp pixel clusters. Row1: six progressive falling-off-a-roof poses leaning FORWARD: surprised step off edge, legs drop under torso, arms reach forward to brace, knees bend ready to land, deeper bent knees preparing impact, feet-first landing preparation. NEVER lie on back, never rotate upside down. Row2: six anatomically sensible FORWARD hard-landing recovery poses: feet-first deep crouch, palms brace ground in front, one knee briefly touches ground while leaning forward, push up from one knee, low forward running step, resume upright run. NO back fall, NO somersault, NO rolling, NO injury or blood. Row3: six sequential leap-through-glass poses: powerful forward takeoff, airborne knees bent with BOTH FOREARMS CROSSED shielding face, airborne shoulder-first with arms still shielding face, begin forward descent with arms guarding face, bent-knee feet-first landing with arms lowering, forward running recovery. Do NOT draw glass/window/platform/scenery; only character sprites. All frames complete with margins, equal six-column three-row layout, no text, no shadows, genuine transparency.",
+  "source": "encounter-actions-v3.png",
+  "rows": [
+    "forward roof descent",
+    "braced hard-landing recovery",
+    "shielded glass leap"
+  ],
+  "originalsPreserved": true
+}

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+const endpoint='http://127.0.0.1:'+(process.env.CHROME_DEBUG_PORT||9224),target=await(await fetch(endpoint+'/json/new?about:blank',{method:'PUT'})).json();const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const pending=new Map(),errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params);if(m.method==='Runtime.consoleAPICalled'&&['error','warning'].includes(m.params.type))errors.push(m.params.args.map(a=>a.value||a.description));};
+const send=(method,params={})=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(method+' timeout')),15000);pending.set(++id,m=>{clearTimeout(timer);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result);});ws.send(JSON.stringify({id,method,params}));});
+const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result?.value;};const sleep=ms=>new Promise(r=>setTimeout(r,ms)),snap=()=>evaluate('window.runnerSnapshot?.()');
+async function waitFor(fn,label,ms=9000){for(let t=0;t<ms;t+=15){const s=await snap();if(s&&fn(s))return s;await sleep(15);}throw Error(label+' '+JSON.stringify(await snap()));}
+async function load(query){await send('Page.navigate',{url:'http://127.0.0.1:3000/?tutorials=off&encounters=legacy&'+query});await waitFor(s=>s.loaded,'load');await evaluate("document.getElementById('start').click()");}
+const key=async code=>{await send('Input.dispatchKeyEvent',{type:'keyDown',code,key:code});await send('Input.dispatchKeyEvent',{type:'keyUp',code,key:code});};
+async function capture(name){await evaluate("document.getElementById('pause').click()");await evaluate("document.getElementById('paused').hidden=true");await writeFile('CodexAsset/'+name+'.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));await evaluate("document.getElementById('resume').click()");}
+try{
+ await send('Runtime.enable');await send('Page.enable');
+ await load('seed=31');assert.equal((await snap()).courseSeed,31);
+ await load('seed=98');assert.equal((await snap()).courseSeed,98);
+ await load('training=officer&seed=98');assert.equal((await snap()).courseSeed,17);
+ await load('');const first=(await snap()).courseSeed;await load('');assert.notEqual((await snap()).courseSeed,first);
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log('Rhythm browser QA passed: fixed-seed selection, deterministic training, fresh normal-run seeds and no runtime errors.');
+}finally{ws.close();await fetch(endpoint+'/json/close/'+target.id);}

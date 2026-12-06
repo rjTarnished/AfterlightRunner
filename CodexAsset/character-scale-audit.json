@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-21",
+  "master": "character-illustratedEDIT.png",
+  "method": "Reviewed representative visible-face skin area, sqrt(area) times current display scale. One fixed factor per source sheet; no per-frame anatomy detection or bounding-height normalization.",
+  "referenceProxy": 8.2,
+  "profiles": [
+    {
+      "file": "mantle-step-v2.png",
+      "before": 9.63,
+      "factor": 0.925,
+      "after": 8.9078,
+      "initialCorrection": 0.85
+    },
+    {
+      "file": "landing-glass-actions-v1.png",
+      "before": 10.04,
+      "factor": 0.91,
+      "after": 9.1364,
+      "initialCorrection": 0.82
+    },
+    {
+      "file": "shoulder-throw-pair-v2.png",
+      "before": 8.6,
+      "factor": 0.95,
+      "after": 8.17,
+      "initialCorrection": 0.9
+    },
+    {
+      "file": "hand-vault-v1.png",
+      "before": 9.2,
+      "factor": 0.89,
+      "after": 8.188
+    },
+    {
+      "file": "traversal-actions-v1.png",
+      "before": 8.9,
+      "factor": 0.92,
+      "after": 8.188
+    },
+    {
+      "file": "encounter-actions-v3.png",
+      "before": 9.4,
+      "factor": 0.87,
+      "after": 8.178
+    }
+  ],
+  "preserved": [
+    "Core run/jump/slide/roll textures",
+    "Reused core run frames in throw recovery",
+    "Reference climb trial, which already measures smaller",
+    "Camera viewport scale",
+    "Original bitmap files"
+  ],
+  "comparison": "?modelScale=source",
+  "limits": "Area proxy checks relative display size; it does not guarantee identical generated head shapes or limb proportions.",
+  "reviewAdjustment": "User found the first correction too small. Mantle, landing and shoulder factors now sit halfway between the initial correction and original source sizing; other profiles unchanged."
+}

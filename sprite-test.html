@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2028">
+  <title>Runner / Sprite test</title>
+  <link rel="stylesheet" href="sprite-test.css">
+  <script type="importmap">{"imports":{"pixi.js":"./node_modules/pixi.js/dist/pixi.mjs"}}</script>
+</head>
+<body>
+  <main>
+    <header><div><span class="tag">MOVEMENT STUDY / 001</span><h1>RUNNER<span>LAB.</span></h1></div><span class="live"><i></i> YOUR SPRITES. IN MOTION.</span></header>
+    <nav class="source-switch" aria-label="Animation source"><a id="source-cleaned" href="sprite-test.html">CLEANED COPIES</a><a id="source-original" href="sprite-test.html?source=original">UNTOUCHED ORIGINALS</a><span id="source-description">Compare original and edited artwork.</span></nav>
+    <section class="game-shell" aria-label="Runner animation test game">
+      <div id="stage"></div>
+      <div class="game-top"><div><span class="label">DISTANCE</span><strong id="meters">000<span>m</span></strong></div><button id="pause-game">PAUSE Ⅱ</button></div>
+      <div id="message"><span class="tag">FOUR WAYS TO KEEP MOVING</span><h2>Find your flow.</h2><p>Run. Jump. Hop. Clear the path.<br>Your animation sheets, in one playable test.</p><button id="play" class="accent" disabled>LOADING ANIMATIONS...</button><small>TAP: HOP / SWIPE UP: JUMP / SWIPE RIGHT: HOP OVER</small></div>
+      <div class="ground-label">SECTOR 01 <span>→</span> MOVEMENT TEST</div>
+      <div id="move-controls" hidden><button data-move="hop" aria-label="Quick hop">↗<span>HOP / H</span></button><button data-move="vault" aria-label="Hop over a small obstacle">→<span>OVER / V</span></button><button data-move="jump" aria-label="High jump">↑<span>JUMP / SPACE</span></button></div>
+      <div id="status" aria-live="polite">READY WHEN YOU ARE.</div>
+    </section>
+    <section class="console" aria-label="Animation controls">
+      <div class="console-heading"><div><span class="tag">ANIMATION DECK</span><h2>Four moves. One runner.</h2></div><span id="frame-number">FRAME 01 / 36</span></div>
+      <div class="animation-tabs" aria-label="Preview animation"><button data-animation="run" aria-pressed="true">RUN</button><button data-animation="jump" aria-pressed="false">JUMP</button><button data-animation="hop" aria-pressed="false">HOP</button><button data-animation="vault" aria-pressed="false">HOP OVER</button></div>
+      <div class="controls"><button id="animate" aria-pressed="true">Ⅱ FREEZE ANIMATION</button><label>PLAYBACK <input id="fps" type="range" min="6" max="36" value="24"><output id="fps-value">24 FPS</output></label><button id="step">STEP FRAME →</button></div>
+      <label class="scrubber">FRAME <input id="scrub" type="range" min="0" max="35" value="0" aria-label="Animation frame"></label>
+      <p class="note"><span id="sheet-info">Loading cleaned animations...</span> Select a move to inspect its full sequence. During gameplay, jump and hop poses follow the airtime and return to the run cycle on landing. The obstacle is drawn by the game, separate from the character animation.</p>
+    </section>
+    <footer>PIXIJS 8 <span>TOUCH + KEYBOARD / PORTRAIT + LANDSCAPE</span></footer>
+  </main>
+  <script type="module" src="src/sprite-test.js"></script>
+</body>
+</html>

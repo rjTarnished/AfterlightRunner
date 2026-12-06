@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+const endpoint='http://127.0.0.1:'+(process.env.CHROME_DEBUG_PORT||9224),target=await(await fetch(endpoint+'/json/new?about:blank',{method:'PUT'})).json();const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const pending=new Map(),errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params);if(m.method==='Runtime.consoleAPICalled'&&['error','warning'].includes(m.params.type))errors.push(m.params.args.map(a=>a.value||a.description));};
+const send=(method,params={})=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(method+' timeout')),15000);pending.set(++id,m=>{clearTimeout(timer);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result);});ws.send(JSON.stringify({id,method,params}));});
+const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result?.value;};const sleep=ms=>new Promise(r=>setTimeout(r,ms)),snap=()=>evaluate('window.runnerSnapshot?.()');
+async function waitFor(fn,label,ms=9000){for(let t=0;t<ms;t+=15){const s=await snap();if(s&&fn(s))return s;await sleep(15);}throw Error(label+' '+JSON.stringify(await snap()));}
+async function load(query){await send('Page.navigate',{url:'http://127.0.0.1:3000/?tutorials=off&'+query});await waitFor(s=>s.loaded,'load');await evaluate("document.getElementById('start').click()");}
+const key=async code=>{await send('Input.dispatchKeyEvent',{type:'keyDown',code,key:code});await send('Input.dispatchKeyEvent',{type:'keyUp',code,key:code});};
+async function capture(name){await evaluate("document.getElementById('pause').click()");await evaluate("document.getElementById('paused').hidden=true");await writeFile('CodexAsset/'+name+'.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));await evaluate("document.getElementById('resume').click()");}
+try{
+ await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+ await load('training=props');await waitFor(s=>s.time>.05,'props');let s=await snap();assert.equal(s.obstacleProps.length,3);
+ for(const p of s.obstacleProps){const expected={vault:[70,48],jump:[52,76],slide:[110,105]}[p.type];assert.ok(Math.abs(p.width-expected[0])<.001);assert.ok(Math.abs(p.height-expected[1])<.001);assert.equal(p.base-p.top,expected[1]);}
+ await capture('preview-runner-props-v1');
+ const alpha=await evaluate(`(async()=>{const {Assets}=await import('pixi.js'),{runnerPropFrames}=await import('./src/prop-atlas.js');const t=await Assets.load('CodexAsset/runner-props-v1.png'),frames=runnerPropFrames(t);const c=document.createElement('canvas');c.width=t.width;c.height=t.height;const x=c.getContext('2d');x.drawImage(t.source.resource,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let clear=0;for(let i=3;i<d.length;i+=4)if(d[i]===0)clear++;const f=frames[2].frame;let hole=0,count=0;for(let y=Math.ceil(f.y+f.height*.55);y<f.y+f.height*.9;y++)for(let xx=Math.ceil(f.x+f.width*.25);xx<f.x+f.width*.75;xx++){count++;if(d[(y*c.width+xx)*4+3]===0)hole++;}return {clearFraction:clear/(c.width*c.height),hole:hole/count,crops:frames.map(t=>({x:t.frame.x,y:t.frame.y,w:t.width,h:t.height}))};})()`);console.log(JSON.stringify(alpha));
+ assert.ok(alpha.clearFraction>.25,'atlas background must be transparent');assert.ok(alpha.hole>.95,'slide clearance must be open');assert.ok(alpha.crops[1].w/alpha.crops[1].h<.8,'cabinet excludes neighboring gantry');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await load('training=props');await waitFor(s=>s.time>.05,'portrait');await capture('preview-runner-props-v1-mobile');
+ await load('training=props&props=old');assert.equal((await snap()).obstacleProps,null);
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log('Reference prop rendering passed: bounds, transparency, slide opening, portrait and old comparison.');
+}finally{ws.close();await fetch(endpoint+'/json/close/'+target.id);}

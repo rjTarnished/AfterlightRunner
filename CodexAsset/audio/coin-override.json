@@ -1,0 +1,25 @@
+{
+  "file": "imports/coin-user-v1.wav",
+  "source": "../coindsound.mp4",
+  "origin": "User-supplied audio. Original MP4 preserved.",
+  "processing": {
+    "selectedOccurrence": 1,
+    "trimStartSeconds": 1.803,
+    "trimEndSeconds": 2.65,
+    "sampleRate": 44100,
+    "channels": 1,
+    "peakTarget": 0.82,
+    "fadeInSeconds": 0.002,
+    "fadeOutSeconds": 0.015,
+    "pitch": "unchanged"
+  },
+  "stats": {
+    "duration": 0.8470068027210884,
+    "loop": false,
+    "peak": 0.819976806640625,
+    "rms": 0.13560592353692857,
+    "bytes": 74750,
+    "wrapDifference": null,
+    "maxSampleJump": 0.366119384765625
+  }
+}

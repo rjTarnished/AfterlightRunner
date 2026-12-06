@@ -1,0 +1,12 @@
+import {createCanvas,loadImage} from './vendor/pixelod/node_modules/@napi-rs/canvas/index.js';
+import {locateSpriteFrames} from '../src/sprite-layout.js';
+import {writeFile} from 'node:fs/promises';
+const image=await loadImage('CodexAsset/character-courier-v1.png');
+const c=createCanvas(image.width,image.height),ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+const layout=locateSpriteFrames(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+const board=createCanvas(1200,1200),b=board.getContext('2d');b.fillStyle='#142337';b.fillRect(0,0,1200,1200);b.imageSmoothingEnabled=false;
+const scale=150/Math.max(...layout[0].map(f=>f.h));
+layout.forEach((row,r)=>row.forEach((f,i)=>{b.drawImage(image,f.x,f.y,f.w,f.h,i*200+100-f.w*scale/2,r*200+180-f.h*scale,f.w*scale,f.h*scale);b.fillStyle='#bce9ec';b.font='12px monospace';b.fillText(['run','jump','slide','recover','roll','fall'][r]+' '+i,i*200+8,r*200+18);}));
+await writeFile('CodexAsset/courier-extraction.png',board.toBuffer('image/png'));
+await writeFile('CodexAsset/courier-layout.json',JSON.stringify({width:c.width,height:c.height,layout},null,2));
+console.log('Inspected 36 extracted courier frames');

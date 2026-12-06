@@ -1,0 +1,21 @@
+{
+  "tool": "built-in imagegen",
+  "prompt": "Clean up this existing six-prop atlas for production sprite use. Preserve all SIX prop identities, colors, worn metal and detailed pixel art. Enforce EXACT equal three-column two-row cells; canvas 1536x1024 if possible. Cell boundaries x512 and1024, y512. Every object must fit wholly inside its own cell with AT LEAST24px fully transparent margin on every cell edge. Top center cabinet currently has neighboring gantry fragment at its right edge: separate objects correctly. Top left vault crate: make its body taller so width:height is about70:48, keep completely FLAT horizontal top for hand plant. Top center width:height52:76. Top right slide gantry width:height110:105 with overhead beam ending40% down, bottom60% of center is FULLY TRANSPARENT open passage. REMOVE ALL smoky halos, all cast shadows, glow, colored background and stray pixels everywhere between props and inside the gantry. True alpha=0 background, NOT dark grey haze. Crisp hard sprite silhouettes, no fake backdrop. Six cells same original order: low case, tall cabinet, slide gantry; terminal, vending machine, cable reel.",
+  "editTarget": "runner-props-v1-haze-draft.png",
+  "output": "runner-props-v1.png",
+  "runtimeCropping": {
+    "columnStops": [
+      0,
+      0.32,
+      0.63,
+      1
+    ],
+    "rows": 2,
+    "alphaBoundsThreshold": 32
+  },
+  "verification": {
+    "transparentPixelFraction": 0.57734,
+    "slideCentralOpeningTransparentFraction": 0.96303
+  },
+  "notes": "Generator did not obey exact equal cell gutters; measured texture windows exclude neighboring silhouettes. Small source glow remains; source bitmap preserved. No user reference image used as runtime artwork."
+}

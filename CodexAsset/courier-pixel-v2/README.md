@@ -1,0 +1,36 @@
+# Pixel courier v2
+
+**Rejected/parked:** user preferred the previous animation. This experiment is now only at `/?art=pixel&heroine=new&courier=pixel-experiment&practice=1`. The plain heroine=new route restores the earlier six-frame courier. Retain assets as history; do not resume art generation without new direction.
+
+User direction: work on pixelated character versions and fill missing run poses. Background and gameplay remain unchanged.
+
+Preview `/?art=pixel&heroine=new&practice=1`; remove practice for gameplay. The same heroine=new route now uses these pixel assets. Previous smooth courier remains at `/?art=pixel&heroine=new&courier=smooth&practice=1`. Older game default remains unchanged without heroine=new.
+
+## Assets and process
+
+Built-in image generation made fresh pixel-styled run and action sheets using character-courier-v1.png as identity reference. Sources preserved as ../courier-run-pixel-source-v2.png and ../courier-actions-pixel-source-v2.png. These are newly drawn poses, not interpolated or duplicated old frames.
+
+tools/build-pixel-courier.mjs extracts silhouettes, packs them on 96x96 native canvases, then uses Pixelod's nearest-sampled import and sheet export. Uniform source-sheet scaling targets roughly 64px-tall upright bodies (no individual anatomical size normalization). The complete atlas shares exactly 24 opaque RGB colors; alpha is binary 0/255. Runtime uses nearest texture filtering. Final atlas is 576x672, 6 columns x 7 rows. Sprite anchor is x=.5, y=92/96; transparent padding remains in each frame. No imagegen/runtime dependencies ship with the game.
+
+Tags: run 12 poses, jump/slide/recover/roll/fall 6 each, 42 poses total. Land uses last two jump poses as before. Run plays at 22 poses/s, preserving the approximate old 6/11s cycle instead of doubling cadence. It scales with runner speed and freezes on pause.
+
+Three render reviews (two correction rounds):
+1. Imported 32 colors and reviewed full run sequence; some shades were too similar and soft for the intended pixel look.
+2. Reduced to shared 24 colors, inspected run and full action montage.
+3. Added 2px vertical lift in flight poses 4/10; checked detached 1/2px alpha islands (none found), retained eyes and connected highlights. Reviewed final in-game desktop/mobile screenshots.
+
+Rebuild: `node tools/build-pixel-courier.mjs 24 3`. Editable Pixelod document: tools/pixelod-work/courier-pixel-v2/courier-pixel-v2.pixel.json. Native PNG/JSON: courier-pixel-v2.sheet.png / courier-pixel-v2.sheet.json. Other outputs: tagged run GIF, run-review-N.png, all-review-N.png, run-onion.png, lint.json and display.json.
+
+## Verification and limits
+
+30 Node tests pass. tests/courier-browser.mjs verifies all12 run indices, action transitions, pause/shadow and desktop/mobile; old motion/size flags do not override the new character. Default polish browser regression passes. tests/courier-collisions-browser.mjs passes box rolls, tall jump and head-impact fall/results. Run browser suites sequentially: simultaneous pages can trigger auto-pause through focus/visibility changes; a paused collision run passed when rerun alone. Native atlas verified exactly24 opaque colors and binary alpha. Browser checks verify loading/playback, not artistic fluidity.
+
+There are still near-similar passing poses and repetitive half-cycle silhouettes; generated head/hair details and body proportions vary slightly. No claim of a fully correct opposite-leg cycle or seamless animation. Jump art from the generated action row is run-like in some poses, so the action silhouette can need additional editing. Pose ordering and foot-ground timing need visual review; do not treat higher frame count or passing lint as proof of quality. Existing prototype physics is unchanged.
+
+## Final prompts (built-in imagegen)
+
+Run:
+Create true low-resolution PIXEL ART, not a smooth cartoon or illustration with a pixel filter. Reference image is CHARACTER IDENTITY ONLY. Same cute clearly adult woman courier age25, adult proportions6heads tall, auburn twin ponytails with teal ties, coral pink bomber, cream opaque top, navy joggers, one belt/pouch, teal cream sneakers, gloves. Simplify to large intentional crisp square pixel clusters, 24-32 colors, single-pixel dark outlines, NO antialiasing or gradients, each character designed as an approximately 72-pixel-tall native sprite in a 96x96 logical cell. Warm friendly adult face. All sprites face RIGHT in strict profile, same body/head scale, consistent clothes, no extra accessories. Genuinely transparent alpha background, no ground lines/shadows, no text/labels/grid/borders. Equal cells, substantial empty margins, no sprite touching cell edge or another sprite. Output exactly SIX COLUMNS by TWO ROWS,12 fullbody RUN sprites, read left-to-right then secondrow, one complete continuous running stride, NOT two independent loops. Actual distinct inbetween poses, do not repeat tuck poses. Top row first leg halfcycle: 1 right foot forward contact/left leg back,2 right weight-bearing recoil left heel lifting,3 right planted moves under body left heel folds,4 left knee passes right stance thigh,5 flight left knee raised/front right extends back,6 left shin extends preparing contact. Bottomrow opposite leg halfcycle:7 LEFT foot forward contact/right leg back,8 LEFT bearing recoil right heel lifting,9 LEFT planted underbody rightheel folds,10 rightknee passesleft stance,11 flightrightknee forwardleftback,12 rightshin extends preparing firstpose. Clearly distinguish near leg lighter from farleg darker so both halves are different. Arms counter-swing, head stable, subtle 1px body bob, ponytail follow-through, correct last-to-first progression. Priority is actual sequential pose progression and pixelart clarity.
+
+Actions:
+Use attached sheet as character identity reference only. Draw a NEW matching TRUE LOW RESOLUTION PIXEL ART action sheet, NOT smooth illustration. Same cute clearly adult woman age25 adult athletic6headsproportions, auburn twin ponytails teal ties, coral bomber over cream opaque top, navy joggers, one simple belt/pouch, teal cream sneakers dark gloves. Approachable adult face. 24-32 colors clean broad square pixel clusters, crisp singlepixel outline, NO antialiasing gradients painterly shading. Design each body about72nativepixels tall in96x96 logical cell. EXACTLY SIX COLUMNS and FIVE ROWS of individual fullbody frames, strict right-facing side profile, identical head/body/outfit proportions throughout. Row1 JUMP6frames push-off/ascent/kneetuck/apex/descent/landing. Row2 SLIDE6frames lower/extend/low hold/lowhold/beginto rise/lowcrouch. Row3 RECOVER6frames crouch/halfup/stand/forwardlean/startstride/run. Row4 forward ROLL6frames tuck/handsdown/rotate/inverted/feetdown/rise. Row5 headimpact FALL6frames recoil/unbalance/falling/contact/settle/prone. One character eachcell, one connected silhouette, same camera/scale; equal gridcells substantial margins, no cropped ponytails or limbs, never overlap adjacent cells. True transparent alpha background NO scenery, shadows, ground lines, labels, grid or text. Charming clean authentic pixelart, smaller intentional pixels, not a vector mannequin. Preserve practical adult outfit and face, not chibi or child.

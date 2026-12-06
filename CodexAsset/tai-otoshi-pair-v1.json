@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-20",
+  "asset": "tai-otoshi-pair-v1.png",
+  "references": [
+    "character-illustratedEDIT.png",
+    "baton-officer-actions-v1.png"
+  ],
+  "techniqueReference": "https://judo.ijf.org/techniques/Tai-otoshi",
+  "intent": "Stylized game body-drop counter, not a technical judo demonstration",
+  "generationPrompt": "Create a crisp PIXEL ART 2D game animation sheet of a paired judo takedown, using the exact two character identities from the references. Adult female runner: purple ponytail with teal tips, navy cropped jacket red shoulder mark, black trousers teal sneakers. Officer: navy armor cyan accents magenta visor, cyan police baton. Preserve their proportions and pixel style, no redesign. Exactly SIX columns TWO rows =12 equal cells, landscape about 3:1 sheet. Each cell contains BOTH FULL characters in a connected interaction, generous transparent gutters, no part crossing cells. Single shared floor baseline near bottom each cell, consistent size and spatial continuity. Pure transparent alpha background, NO floor shadows labels effects scenery haze or noise. Render clear 64px-tall-style pixel clusters enlarged nearest neighbor. Timeline left-to-right top row then bottom row: 1 heroine on LEFT faces RIGHT intercepts officer on RIGHT facing LEFT, catches officer's wrist/forearm; 2 firm two-hand sleeve/upper-arm grip; 3 heroine pivots in front turning her back to officer, draws officer forward; 4 heroine drops her center and extends a straight blocking leg across officer's stance, both grips stay attached; 5 TAI OTOSHI body-drop throw, pull officer forward over the extended leg WITHOUT carrying him on her hips; 6 officer tipping forward down across extended leg, torso almost horizontal, heroine grounded; 7 officer rotates toward ground head/torso down, heroine still pulling arm; 8 officer lands on side/back to LEFT of heroine, heroine maintains balance; 9 officer lies LEFT, heroine releases grip; 10 heroine turns RIGHT and rises into running stance; 11 heroine pushes off RIGHT leaving fallen officer LEFT; 12 heroine runs RIGHT, officer remains lying LEFT. Make it read as one continuous tai-otoshi-inspired hand/body-drop throw, NOT a punch/kick, hip carry, overhead suplex, rigid sprite spin, or repeated poses. Baton stays in officer's hand pointing away from heroine, no rifle. Exactly 12 paired frames and two consistent characters in each cell. Standard normal runner art outside this sheet will not change.",
+  "polishPrompt": "Polish this exact transparent 6-column 2-row paired animation sheet. Preserve the exact adult heroine and officer identities, pixel style, 12-cell layout and most poses. Corrections: every pair fully inside its own equal-width cell with at least 12px transparent margin on BOTH left and right. Especially move the final frame heroine inward so her arm/hand and ponytail are NOT clipped by image edge. Improve the middle throw poses (top-row frames5/6, bottom-row frames1/2): make officer's weight clearly pitch forward DOWN over heroine's straight extended blocking leg, rear boot lifts/unweights as shoulders rotate forward and down, rather than just kneeling. Heroine keeps two-hand arm/jacket grip during the pull, feet grounded; this is a tai-otoshi-inspired body drop, not a hip carry or punch. Keep existing final lying officer and right-running heroine. Same floor baseline, same character scale, pure transparent background alpha zero, no haze/noise/effects/text. No extra figures or frames.",
+  "frames": 12,
+  "layout": "6 columns by 2 rows; row two measured gutters in src/judo-layout.js",
+  "duration": 1.08,
+  "inputWindow": 0.25,
+  "input": "vault / V / Right / swipe right",
+  "note": "Normal heroine and officer sheets preserved. Ten paired poses keep grips connected; approved run frames handle recovery because the generated final two groups overlap.",
+  "renderedFrames": 12,
+  "pairedFramesUsed": 10,
+  "exitFrames": "First two approved core run frames; existing settled officer pose rendered separately"
+}

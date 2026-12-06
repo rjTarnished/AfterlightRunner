@@ -1,0 +1,231 @@
+{
+  "format": "PCM16 mono WAV",
+  "sampleRate": 44100,
+  "provenance": "Original 8-bit-style procedural effects plus a user-supplied coin sample; see per-sound source.",
+  "generator": "tools/synthesize-sounds.mjs",
+  "sounds": {
+    "coin": {
+      "duration": 0.8470068027210884,
+      "loop": false,
+      "peak": 0.819976806640625,
+      "rms": 0.13560592353692857,
+      "bytes": 74750,
+      "wrapDifference": null,
+      "maxSampleJump": 0.366119384765625,
+      "file": "coin.wav",
+      "source": "../coindsound.mp4",
+      "origin": "User-supplied audio. Original MP4 preserved.",
+      "processing": {
+        "selectedOccurrence": 1,
+        "trimStartSeconds": 1.803,
+        "trimEndSeconds": 2.65,
+        "sampleRate": 44100,
+        "channels": 1,
+        "peakTarget": 0.82,
+        "fadeInSeconds": 0.002,
+        "fadeOutSeconds": 0.015,
+        "pitch": "unchanged"
+      }
+    },
+    "boost": {
+      "file": "boost.wav",
+      "duration": 0.78,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.30355045623318333,
+      "bytes": 68840,
+      "wrapDifference": null,
+      "maxSampleJump": 1.0110570037519926
+    },
+    "jump": {
+      "file": "jump.wav",
+      "duration": 0.14,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.34942840804618785,
+      "bytes": 12392,
+      "wrapDifference": null,
+      "maxSampleJump": 1.229323830000772
+    },
+    "slide": {
+      "file": "slide.wav",
+      "duration": 0.36,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.19297638831057454,
+      "bytes": 31796,
+      "wrapDifference": null,
+      "maxSampleJump": 0.27572457139254586
+    },
+    "land": {
+      "file": "land.wav",
+      "duration": 0.27,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.10760884075031502,
+      "bytes": 23858,
+      "wrapDifference": null,
+      "maxSampleJump": 0.26427025783429936
+    },
+    "step_a": {
+      "file": "step_a.wav",
+      "duration": 0.09,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.13946521426856925,
+      "bytes": 7982,
+      "wrapDifference": null,
+      "maxSampleJump": 0.22522835411486125
+    },
+    "step_b": {
+      "file": "step_b.wav",
+      "duration": 0.1,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.13562243007861516,
+      "bytes": 8864,
+      "wrapDifference": null,
+      "maxSampleJump": 0.2721209523065563
+    },
+    "drone_shot": {
+      "file": "drone_shot.wav",
+      "duration": 0.33,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.2043028490465411,
+      "bytes": 29150,
+      "wrapDifference": null,
+      "maxSampleJump": 0.16621784858808786
+    },
+    "metal_hit": {
+      "file": "metal_hit.wav",
+      "duration": 0.17,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.10159846018395616,
+      "bytes": 15038,
+      "wrapDifference": null,
+      "maxSampleJump": 0.5133794739613778
+    },
+    "glass": {
+      "file": "glass.wav",
+      "duration": 0.85,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.0931731878275375,
+      "bytes": 75014,
+      "wrapDifference": null,
+      "maxSampleJump": 0.7975569007507037
+    },
+    "vault": {
+      "file": "vault.wav",
+      "duration": 0.25,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.1908876688885435,
+      "bytes": 22094,
+      "wrapDifference": null,
+      "maxSampleJump": 1.0007883418154497
+    },
+    "grab": {
+      "file": "grab.wav",
+      "duration": 0.19,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.16881833089268033,
+      "bytes": 16802,
+      "wrapDifference": null,
+      "maxSampleJump": 1.2908436835365664
+    },
+    "climb": {
+      "file": "climb.wav",
+      "duration": 0.38,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.2394524090118642,
+      "bytes": 33560,
+      "wrapDifference": null,
+      "maxSampleJump": 0.8598819914851481
+    },
+    "takedown": {
+      "file": "takedown.wav",
+      "duration": 0.46,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.12142226429262333,
+      "bytes": 40616,
+      "wrapDifference": null,
+      "maxSampleJump": 0.33507337122003944
+    },
+    "hit": {
+      "file": "hit.wav",
+      "duration": 0.48,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.18923089392373166,
+      "bytes": 42380,
+      "wrapDifference": null,
+      "maxSampleJump": 1.1590900631547099
+    },
+    "warning": {
+      "file": "warning.wav",
+      "duration": 0.24,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.3355056254323297,
+      "bytes": 21212,
+      "wrapDifference": null,
+      "maxSampleJump": 1.2384468730204006
+    },
+    "counter": {
+      "file": "counter.wav",
+      "duration": 0.23,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.2500086650300306,
+      "bytes": 20330,
+      "wrapDifference": null,
+      "maxSampleJump": 0.9169938786891259
+    },
+    "clear": {
+      "file": "clear.wav",
+      "duration": 0.13,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.32959054265485593,
+      "bytes": 11510,
+      "wrapDifference": null,
+      "maxSampleJump": 1.000838430232716
+    },
+    "start": {
+      "file": "start.wav",
+      "duration": 0.34,
+      "loop": false,
+      "peak": 0.82,
+      "rms": 0.3195289679533315,
+      "bytes": 30032,
+      "wrapDifference": null,
+      "maxSampleJump": 0.9876642971888802
+    },
+    "grind_loop": {
+      "file": "grind_loop.wav",
+      "duration": 1,
+      "loop": true,
+      "peak": 0.82,
+      "rms": 0.31468794280954426,
+      "bytes": 88244,
+      "wrapDifference": 0.001251076233935868,
+      "maxSampleJump": 0.67259490858105
+    },
+    "drone_loop": {
+      "file": "drone_loop.wav",
+      "duration": 2,
+      "loop": true,
+      "peak": 0.82,
+      "rms": 0.25978000809397167,
+      "bytes": 176444,
+      "wrapDifference": 0.0015839000694789819,
+      "maxSampleJump": 0.3799490320191196
+    }
+  }
+}

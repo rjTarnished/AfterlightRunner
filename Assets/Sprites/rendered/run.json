@@ -1,0 +1,22 @@
+{
+  "image": "run.png",
+  "source": "../3D/model-animated.glb",
+  "sourceClip": "run_start",
+  "frameCount": 32,
+  "columns": 8,
+  "rows": 4,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "fps": 56.470588235294116,
+  "loopStart": 2.6333333333333333,
+  "loopDuration": 0.5666666666666667,
+  "poseError": 0.04285250205925859,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.91180321543528
+  },
+  "displayHeight": 210.84324630286332,
+  "worldHeight": 1.122712828217934,
+  "characterHeight": 0.9246735053411645,
+  "rootMotionRemoved": true
+}

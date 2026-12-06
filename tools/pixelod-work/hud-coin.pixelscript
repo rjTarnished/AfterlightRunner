@@ -1,0 +1,23 @@
+canvas 13 15
+palette add o #865530
+palette add a #ffc046
+palette add l #ffe382
+palette add x #b27436
+palette add h #fff6bf
+put 0 0
+....ooooo....
+...oaaaaao...
+..oallllaao..
+.oallxxhlaao.
+.oalxaalhlao.
+oaalxaalhlaao
+oaalxaalhlaao
+oaalxaalhlaao
+oaalxaalhlaao
+oaalxaalhlaao
+.oalxaahllao.
+.oallhllaaao.
+..oaallaaao..
+...oaaaaao...
+....ooooo....
+end

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-20",
+  "tool": "built-in imagegen",
+  "file": "mantle-step-v2.png",
+  "reference": "traversal-actions-v1.png",
+  "prompt": "NEW pixel-art animation sheet for EXACT same adult female cyberpunk courier as reference: purple ponytail with teal tips, cropped dark jacket red shoulder patch, dark pants belt bag, teal sneakers. Exactly SIX equal columns and TWO rows,12 fullbody frames on transparent background. Same proportions/style across all cells. All side view facing RIGHT. Row1 a single coherent strenuous wall mantle progression: 1 reaches ONE hand up above head with other hand bracing, legs long below;2 hangs on that hand with one bent knee pressing wall;3 visibly pulls with bent elbow/chin nearing gripping hand level, knees rise;4 shoulders/torso now above hand, hand presses down beside waist and legs tuck;5 front knee and foot now raised onto ledge level, crouched supported hand near ankle;6 stands into forward running step. Hand contact moves from overhead relative to body down to waist as body rises: do NOT repeat six identical overhead hang poses. Row2 a LOW ledge step-up progression, never overhead hanging:1 crouch lean forward palms reach chest/waist-height lip while feet below;2 arms press downward and front knee rises;3 front foot plants at hand height while trailing leg extends below;4 pushes body up over front foot, other knee swings forward;5 low running step on upper floor;6 resumes run. Do NOT draw any wall/platform/ledge/environment; character only, complete bodies with clear margins. NO texture shadows, labels, blur, inbetweens or extra figures. Preserve identity and crisp pixel clusters. Six equal columns by two rows, genuine transparent background.",
+  "originalsPreserved": true,
+  "use": "Dedicated slow-mantle and low step-up poses only; core run/jump/slide remain unchanged."
+}

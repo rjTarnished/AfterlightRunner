@@ -1,0 +1,21 @@
+{
+  "image": "jump.png",
+  "source": "../3D/model-animated.glb",
+  "sourceClip": "jump_running",
+  "sourceRange": [
+    0.28,
+    1.22
+  ],
+  "frameCount": 32,
+  "columns": 8,
+  "rows": 4,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "fps": 32.97872340425532,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.97
+  },
+  "displayHeight": 195.35221084274724,
+  "rootMotionRemoved": true
+}
